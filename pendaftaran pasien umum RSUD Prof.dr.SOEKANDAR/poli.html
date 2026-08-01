@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Poli - Jadwal Poliklinik | RSUD Prof. dr. Soekandar</title>
+<link rel="icon" href="assets/img/logo-rsud.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="kepala-app" id="header-app" style="position:relative"></header>
+
+<main class="wrap">
+
+  <div class="bar-kembali">
+    <a class="btn-kembali" href="dashboard.html">&#8592; Kembali</a>
+    <span class="lencana lencana-oranye">Jadwal berlaku sampai ada perubahan</span>
+  </div>
+
+  <div class="judul-halaman" style="padding-top:10px">
+    <h1>JADWAL POLIKLINIK</h1>
+    <p>Daftar lengkap poliklinik reguler dan poliklinik sore beserta dokter, hari, dan jam praktik.</p>
+    <div class="garis-oranye"></div>
+  </div>
+
+  <div class="bar-alat">
+    <div class="tab-poli">
+      <button type="button" class="aktif" data-jenis="semua">Semua</button>
+      <button type="button" data-jenis="reguler">Poliklinik Reguler</button>
+      <button type="button" data-jenis="sore">Poliklinik Sore</button>
+    </div>
+    <input type="text" id="cari" placeholder="Cari klinik atau nama dokter...">
+    <select id="filter-hari" style="max-width:200px">
+      <option value="">Semua hari</option>
+      <option value="1">Senin</option><option value="2">Selasa</option>
+      <option value="3">Rabu</option><option value="4">Kamis</option>
+      <option value="5">Jumat</option><option value="6">Sabtu</option>
+    </select>
+    <span class="lencana lencana-hijau" id="jumlah-hasil">0 klinik</span>
+  </div>
+
+  <div class="grid-klinik" id="grid-klinik"></div>
+  <div class="kosong sembunyi" id="hasil-kosong">Tidak ada klinik yang cocok dengan pencarian.</div>
+
+  <div class="banner-info" style="margin:22px 0 30px">
+    <span class="banner-ikon">&#9432;</span>
+    <div>Poliklinik libur pada hari Minggu dan hari libur nasional.
+      Jadwal dapat berubah sewaktu-waktu mengikuti kebijakan rumah sakit.</div>
+  </div>
+
+</main>
+
+<footer class="kaki-app">RSUD Prof. dr. Soekandar &middot; Sistem Pendaftaran Online Pasien Umum</footer>
+
+<script src="assets/js/data-poli.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var sesi = wajibMasuk();
+  if (!sesi) return;
+  pasangHeader('MENU POLI - JADWAL POLIKLINIK');
+
+  var jenisAktif = 'semua';
+
+  function pilHari(hari) {
+    return hari.slice().sort(function (a, b) { return a - b; })
+      .map(function (h) { return '<span class="pil-hari">' + NAMA_HARI[h].slice(0, 3) + '</span>'; }).join('');
+  }
+
+  function gambar() {
+    var kata = el('cari').value.trim().toLowerCase();
+    var hari = el('filter-hari').value ? Number(el('filter-hari').value) : 0;
+
+    var hasil = DATA_POLI.filter(function (k) {
+      if (jenisAktif !== 'semua' && k.jenis !== jenisAktif) return false;
+      var cocokKata = !kata || k.nama.toLowerCase().indexOf(kata) > -1 ||
+        k.dokter.some(function (d) { return d.nama.toLowerCase().indexOf(kata) > -1; });
+      var cocokHari = !hari || k.dokter.some(function (d) { return d.hari.indexOf(hari) > -1; });
+      return cocokKata && cocokHari;
+    });
+
+    el('jumlah-hasil').textContent = hasil.length + ' klinik';
+    el('hasil-kosong').classList.toggle('sembunyi', hasil.length > 0);
+
+    el('grid-klinik').innerHTML = hasil.map(function (k) {
+      var dokterTampil = k.dokter.filter(function (d) { return !hari || d.hari.indexOf(hari) > -1; });
+      return '<article class="kartu-klinik">' +
+        '<div class="kepala-klinik' + (k.jenis === 'sore' ? ' sore' : '') + '">' +
+          '<h3>' + k.nama + '</h3>' +
+          '<span class="jml">' + k.dokter.length + ' dokter</span>' +
+        '</div>' +
+        '<ul class="daftar-dokter">' +
+          dokterTampil.map(function (d) {
+            return '<li>' +
+              '<div class="nama-dokter">' + d.nama + '</div>' +
+              '<div class="jadwal-dokter">' + pilHari(d.hari) +
+                '<span>&#128337; ' + d.jam + '</span></div>' +
+              (d.catatan ? '<div class="catatan-dokter">&#9432; ' + d.catatan + '</div>' : '') +
+            '</li>';
+          }).join('') +
+        '</ul>' +
+        '<div class="kaki-klinik">' +
+          '<span class="lencana ' + (k.jenis === 'sore' ? 'lencana-oranye' : 'lencana-hijau') + '">' +
+            (k.jenis === 'sore' ? 'Poliklinik Sore' : 'Poliklinik Reguler') + '</span>' +
+          (k.catatanKlinik ? ' <span class="petunjuk">' + k.catatanKlinik + '</span>' : '') +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  qsa('.tab-poli button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      qsa('.tab-poli button').forEach(function (x) { x.classList.remove('aktif'); });
+      b.classList.add('aktif');
+      jenisAktif = b.getAttribute('data-jenis');
+      gambar();
+    });
+  });
+  el('cari').addEventListener('input', gambar);
+  el('filter-hari').addEventListener('change', gambar);
+
+  gambar();
+})();
+</script>
+</body>
+</html>

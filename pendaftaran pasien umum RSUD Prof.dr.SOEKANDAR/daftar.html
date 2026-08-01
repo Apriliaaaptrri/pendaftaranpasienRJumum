@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Daftar - Pilih Pasien | RSUD Prof. dr. Soekandar</title>
+<link rel="icon" href="assets/img/logo-rsud.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="kepala-app" id="header-app" style="position:relative"></header>
+
+<main class="wrap">
+
+  <div class="bar-kembali">
+    <a class="btn-kembali" href="dashboard.html">&#8592; Kembali</a>
+    <span class="lencana lencana-hijau">Langkah 1 dari 3</span>
+  </div>
+
+  <div class="judul-halaman" style="padding-top:10px">
+    <h1>MENU DAFTAR RAWAT JALAN</h1>
+    <p>Pilih profil pasien yang akan didaftarkan, lalu tentukan status pendaftaran.</p>
+    <div class="garis-oranye"></div>
+  </div>
+
+  <!-- Pilihan profil pasien -->
+  <section class="kartu" id="keluarga" style="margin:22px 0 18px">
+    <h2 class="kartu-judul">Profil Pasien dalam Satu Akun</h2>
+    <p class="kartu-sub">Satu akun dapat menaungi beberapa pasien dalam satu kartu keluarga.</p>
+    <div class="grid-pasien" id="grid-pasien"></div>
+  </section>
+
+  <!-- Status pendaftaran -->
+  <section class="kartu" style="margin-bottom:26px">
+    <h2 class="kartu-judul">Status Pendaftaran</h2>
+    <p class="kartu-sub" id="info-terpilih">Silakan pilih profil pasien terlebih dahulu.</p>
+
+    <div class="pilihan-status">
+      <button type="button" class="tombol-status" id="btn-baru" disabled>
+        <strong>&#128100; PASIEN BARU</strong>
+        <span>Belum pernah berobat di RSUD Prof. dr. Soekandar. Sistem akan membuat nomor rekam medis baru.</span>
+        <span class="kunci sembunyi" id="kunci-baru">&#128274; Data Sudah Ada</span>
+      </button>
+
+      <button type="button" class="tombol-status" id="btn-lama" disabled>
+        <strong>&#128203; PASIEN LAMA</strong>
+        <span>Sudah memiliki nomor rekam medis. Data identitas dipakai ulang dari rekam medis.</span>
+        <span class="kunci sembunyi" id="kunci-lama">&#128274; Data Belum Ada</span>
+      </button>
+    </div>
+
+    <div class="banner-info" style="margin-top:18px">
+      <span class="banner-ikon">&#9432;</span>
+      <div><strong>Aturan validasi NIK.</strong> Sistem memeriksa NIK secara otomatis.
+        NIK yang belum pernah terdaftar diarahkan ke Pasien Baru. NIK yang sudah terdaftar diarahkan ke Pasien Lama.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modal tambah anggota keluarga -->
+<div class="tirai sembunyi" id="tirai-tambah">
+  <div class="modal">
+    <div class="modal-kepala">
+      <h3>Tambah Anggota Keluarga</h3>
+      <button type="button" class="btn-tutup" id="tutup-modal">&times;</button>
+    </div>
+    <form id="form-anggota">
+      <div class="modal-isi">
+        <div class="bidang">
+          <label for="a-nik">NIK Anggota Keluarga <span class="wajib">*</span>
+            <span class="hitung-nik" id="a-hitung">0/16</span></label>
+          <input type="text" id="a-nik" inputmode="numeric" maxlength="16" placeholder="16 digit NIK sesuai KK">
+          <div class="peringatan" id="a-pesan">&#9888; Wajib diisi minimal 16 digit NIK.</div>
+        </div>
+
+        <div class="baris baris-2">
+          <div class="bidang">
+            <label for="a-nama">Nama Lengkap <span class="tag-otomatis">OTOMATIS</span></label>
+            <input type="text" id="a-nama" class="terisi-otomatis" readonly placeholder="Terisi dari data NIK">
+          </div>
+          <div class="bidang">
+            <label for="a-hubungan">Hubungan Keluarga <span class="wajib">*</span></label>
+            <select id="a-hubungan">
+              <option value="">-- Pilih --</option>
+              <option>Istri</option><option>Suami</option><option>Anak</option>
+              <option>Ayah</option><option>Ibu</option><option>Saudara</option><option>Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="baris baris-2">
+          <div class="bidang">
+            <label for="a-lahir">Tanggal Lahir <span class="tag-otomatis">OTOMATIS</span></label>
+            <input type="date" id="a-lahir" class="terisi-otomatis" readonly>
+          </div>
+          <div class="bidang">
+            <label for="a-jk">Jenis Kelamin <span class="tag-otomatis">OTOMATIS</span></label>
+            <input type="text" id="a-jk" class="terisi-otomatis" readonly placeholder="Terisi dari data NIK">
+          </div>
+        </div>
+
+        <div class="bidang">
+          <label for="a-alamat">Alamat <span class="tag-otomatis">OTOMATIS</span></label>
+          <input type="text" id="a-alamat" class="terisi-otomatis" readonly placeholder="Terisi dari data NIK">
+        </div>
+      </div>
+      <div class="modal-kaki">
+        <button type="button" class="btn btn-abu" id="batal-modal">Batal</button>
+        <button type="submit" class="btn btn-oranye" id="simpan-anggota" disabled>Simpan Anggota</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="kaki-app">RSUD Prof. dr. Soekandar &middot; Sistem Pendaftaran Online Pasien Umum</footer>
+
+<script src="assets/js/data-poli.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var sesi = wajibMasuk();
+  if (!sesi) return;
+  pasangHeader('MENU DAFTAR RAWAT JALAN');
+
+  var idTerpilih = null;
+
+  function gambarPasien() {
+    var daftar = ambilPasien();
+    el('grid-pasien').innerHTML = daftar.map(function (p) {
+      return '<div class="kartu-pasien' + (p.id === idTerpilih ? ' terpilih' : '') + '" data-id="' + p.id + '">' +
+        '<div class="avatar-p' + (p.hubungan === 'Pemilik Akun' ? '' : ' oranye') + '">' + inisial(p.nama) + '</div>' +
+        '<div class="info-p">' +
+          '<strong>' + p.nama + '</strong>' +
+          '<div class="nik-p">NIK ' + samarNIK(p.nik) + '</div>' +
+          '<div class="meta-p">' +
+            '<span class="lencana lencana-abu">' + p.hubungan + '</span>' +
+            (p.noRM ? '<span class="lencana lencana-hijau">RM ' + p.noRM + '</span>'
+                    : '<span class="lencana lencana-oranye">Belum punya RM</span>') +
+          '</div>' +
+        '</div></div>';
+    }).join('') +
+    '<div class="kartu-tambah" id="btn-tambah">&#43; Tambah Anggota Keluarga</div>';
+
+    qsa('.kartu-pasien').forEach(function (kartu) {
+      kartu.addEventListener('click', function () { pilihPasien(kartu.getAttribute('data-id')); });
+    });
+    el('btn-tambah').addEventListener('click', bukaModal);
+  }
+
+  function pilihPasien(id) {
+    idTerpilih = id;
+    gambarPasien();
+    var p = cariPasien(id);
+    var sudahAda = !!p.noRM;
+
+    el('info-terpilih').innerHTML = 'Pasien terpilih: <strong>' + p.nama + '</strong> &middot; NIK ' +
+      p.nik + ' &middot; ' + (sudahAda ? 'No. RM <strong>' + p.noRM + '</strong>' : 'belum memiliki nomor rekam medis');
+
+    var bBaru = el('btn-baru'), bLama = el('btn-lama');
+    bBaru.disabled = sudahAda;
+    bLama.disabled = !sudahAda;
+    bBaru.classList.toggle('disarankan', !sudahAda);
+    bLama.classList.toggle('disarankan', sudahAda);
+    el('kunci-baru').classList.toggle('sembunyi', !sudahAda);   // NIK sudah terdaftar -> Data Sudah Ada
+    el('kunci-lama').classList.toggle('sembunyi', sudahAda);    // NIK belum terdaftar -> Data Belum Ada
+
+    beriTahu(sudahAda
+      ? 'NIK sudah terdaftar. Sistem mengarahkan ke menu Pasien Lama.'
+      : 'NIK belum terdaftar. Sistem mengarahkan ke menu Pasien Baru.', 'info');
+  }
+
+  el('btn-baru').addEventListener('click', function () {
+    if (this.disabled || !idTerpilih) return;
+    location.href = 'formulir.html?tipe=baru&pasien=' + encodeURIComponent(idTerpilih);
+  });
+  el('btn-lama').addEventListener('click', function () {
+    if (this.disabled || !idTerpilih) return;
+    location.href = 'formulir.html?tipe=lama&pasien=' + encodeURIComponent(idTerpilih);
+  });
+
+  /* ---------- Modal tambah anggota ---------- */
+  function bukaModal() {
+    el('tirai-tambah').classList.remove('sembunyi');
+    el('form-anggota').reset();
+    el('a-hitung').textContent = '0/16';
+    el('simpan-anggota').disabled = true;
+  }
+  function tutupModal() { el('tirai-tambah').classList.add('sembunyi'); }
+  el('tutup-modal').addEventListener('click', tutupModal);
+  el('batal-modal').addEventListener('click', tutupModal);
+
+  el('a-nik').addEventListener('input', function () {
+    var bersih = this.value.replace(/\D/g, '').slice(0, 16);
+    if (this.value !== bersih) this.value = bersih;
+    el('a-hitung').textContent = bersih.length + '/16';
+
+    if (bersih.length === 16) {
+      this.classList.remove('salah'); this.classList.add('benar');
+      el('a-pesan').classList.add('sembunyi');
+      var d = bridgingNIK(bersih);
+      el('a-nama').value = d.nama;
+      el('a-lahir').value = d.tglLahir;
+      el('a-jk').value = d.jk;
+      el('a-alamat').value = d.alamat + ' RT ' + d.rt + '/RW ' + d.rw + ', ' + d.desa + ', ' +
+                             d.kecamatan + ', ' + d.kabupaten;
+    } else {
+      this.classList.remove('benar');
+      this.classList.toggle('salah', bersih.length > 0);
+      el('a-pesan').classList.remove('sembunyi');
+      el('a-pesan').innerHTML = bersih.length === 0
+        ? '&#9888; Wajib diisi minimal 16 digit NIK.'
+        : '&#9888; NIK minimal 16 digit. Kurang ' + (16 - bersih.length) + ' digit lagi.';
+      el('a-nama').value = ''; el('a-lahir').value = ''; el('a-jk').value = ''; el('a-alamat').value = '';
+    }
+    periksaModal();
+  });
+  el('a-hubungan').addEventListener('change', periksaModal);
+
+  function periksaModal() {
+    el('simpan-anggota').disabled = !(el('a-nik').value.length === 16 && el('a-hubungan').value);
+  }
+
+  el('form-anggota').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nik = el('a-nik').value;
+    var daftar = ambilPasien();
+    for (var i = 0; i < daftar.length; i++) {
+      if (daftar[i].nik === nik) { beriTahu('NIK ini sudah ada dalam daftar keluarga.', 'salah'); return; }
+    }
+    var d = bridgingNIK(nik);
+    daftar.push({
+      id: 'p' + Date.now(), hubungan: el('a-hubungan').value, noRM: null, nik: nik,
+      nama: d.nama, tempatLahir: d.tempatLahir, tglLahir: d.tglLahir, jk: d.jk,
+      alamat: d.alamat, rt: d.rt, rw: d.rw, desa: d.desa, kecamatan: d.kecamatan,
+      kabupaten: d.kabupaten, provinsi: d.provinsi, warga: 'Indonesia', agama: d.agama,
+      pendidikan: d.pendidikan, pekerjaan: '', telepon: '', namaOrangTua: d.namaOrangTua,
+      status: d.status
+    });
+    taruhPasien(daftar);
+    tutupModal();
+    gambarPasien();
+    beriTahu('Anggota keluarga berhasil ditambahkan.', 'sukses');
+  });
+
+  gambarPasien();
+  if (location.hash === '#keluarga') setTimeout(bukaModal, 250);
+})();
+</script>
+</body>
+</html>

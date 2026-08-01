@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - Pendaftaran Rawat Jalan Pasien Umum | RSUD Prof. dr. Soekandar</title>
+<link rel="icon" href="assets/img/logo-rsud.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="kepala-app" id="header-app" style="position:relative"></header>
+
+<main class="wrap">
+
+  <div class="judul-halaman">
+    <h1>PENDAFTARAN RAWAT JALAN PASIEN UMUM<br>RSUD Prof. dr. Soekandar</h1>
+    <p>Selamat datang, <strong id="sapa-nama">-</strong>. Silakan pilih menu di bawah ini.</p>
+    <div class="garis-oranye"></div>
+  </div>
+
+  <!-- Menu utama berdampingan -->
+  <nav class="menu-utama">
+    <a class="kartu-menu" href="daftar.html">
+      <div class="ikon-menu ikon-hijau">&#128221;</div>
+      <h3>MENU DAFTAR</h3>
+      <p>Daftar Rawat Jalan</p>
+    </a>
+    <a class="kartu-menu" href="poli.html">
+      <div class="ikon-menu ikon-oranye">&#127973;</div>
+      <h3>MENU POLI</h3>
+      <p>Pilihan Poliklinik</p>
+    </a>
+  </nav>
+
+  <div class="tengah" style="margin-bottom:6px">
+    <a class="btn btn-garis" href="daftar.html#keluarga">&#128106; Kelola Anggota Keluarga</a>
+  </div>
+
+  <!-- Banner informasi -->
+  <div class="banner-info">
+    <span class="banner-ikon">&#9432;</span>
+    <div>Pendaftaran <strong>H-1 pelayanan</strong>, mulai pukul <strong>07.00 WIB</strong>.
+      Pendaftaran di luar jam tersebut diproses pada hari pelayanan berikutnya.</div>
+  </div>
+
+  <!-- Ringkasan anggota keluarga -->
+  <section class="kartu" style="margin-bottom:18px">
+    <h2 class="kartu-judul">Anggota Keluarga Terhubung</h2>
+    <p class="kartu-sub">Profil pasien dalam satu kartu keluarga yang dapat didaftarkan lewat akun ini.</p>
+    <div class="grid-pasien" id="ringkas-keluarga"></div>
+  </section>
+
+  <!-- Riwayat kunjungan -->
+  <section style="margin-bottom:26px">
+    <h2 class="kartu-judul" style="margin-bottom:10px">Riwayat Kunjungan</h2>
+    <div class="bingkai-tabel">
+      <table class="tabel">
+        <thead>
+          <tr>
+            <th>No. Registrasi</th>
+            <th>Tanggal</th>
+            <th>Nama Pasien</th>
+            <th>Poliklinik</th>
+            <th>Dokter</th>
+            <th>Antrean</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="isi-riwayat"></tbody>
+      </table>
+      <div class="kosong sembunyi" id="riwayat-kosong">Belum ada riwayat kunjungan.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="kaki-app">
+  RSUD Prof. dr. Soekandar &middot; Jl. Hayam Wuruk No. 25, Mojosari, Kabupaten Mojokerto<br>
+  Sistem Pendaftaran Online Pasien Umum
+</footer>
+
+<script src="assets/js/data-poli.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var sesi = wajibMasuk();
+  if (!sesi) return;
+  pasangHeader('PENDAFTARAN RAWAT JALAN PASIEN UMUM');
+  el('sapa-nama').textContent = sesi.nama;
+
+  /* Ringkasan anggota keluarga */
+  var wadah = el('ringkas-keluarga');
+  var daftar = ambilPasien();
+  wadah.innerHTML = daftar.map(function (p) {
+    return '<div class="kartu-pasien" onclick="location.href=\'daftar.html\'">' +
+      '<div class="avatar-p' + (p.hubungan === 'Pemilik Akun' ? '' : ' oranye') + '">' + inisial(p.nama) + '</div>' +
+      '<div class="info-p">' +
+        '<strong>' + p.nama + '</strong>' +
+        '<div class="nik-p">NIK ' + samarNIK(p.nik) + '</div>' +
+        '<div class="meta-p">' +
+          '<span class="lencana lencana-abu">' + p.hubungan + '</span>' +
+          (p.noRM
+            ? '<span class="lencana lencana-hijau">RM ' + p.noRM + '</span>'
+            : '<span class="lencana lencana-oranye">Pasien Baru</span>') +
+        '</div>' +
+      '</div></div>';
+  }).join('') +
+  '<div class="kartu-tambah" onclick="location.href=\'daftar.html#keluarga\'">&#43; Tambah Anggota Keluarga</div>';
+
+  /* Riwayat kunjungan */
+  var riwayat = ambilRiwayat().slice().sort(function (a, b) {
+    return (a.tanggal < b.tanggal) ? 1 : -1;
+  });
+  var tbody = el('isi-riwayat');
+  if (!riwayat.length) {
+    el('riwayat-kosong').classList.remove('sembunyi');
+    qs('.bingkai-tabel table').classList.add('sembunyi');
+  } else {
+    tbody.innerHTML = riwayat.map(function (r) {
+      var lencana = r.status === 'Selesai' ? 'lencana-abu' : 'lencana-hijau';
+      return '<tr>' +
+        '<td><strong>' + r.noReg + '</strong></td>' +
+        '<td>' + tanggalPendek(r.tanggal) + '</td>' +
+        '<td>' + r.pasienNama + '</td>' +
+        '<td>' + r.poliNama + '</td>' +
+        '<td>' + r.dokter + '</td>' +
+        '<td><strong>' + r.noAntrean + '</strong></td>' +
+        '<td><span class="lencana ' + lencana + '">' + r.status + '</span></td>' +
+      '</tr>';
+    }).join('');
+  }
+})();
+</script>
+</body>
+</html>

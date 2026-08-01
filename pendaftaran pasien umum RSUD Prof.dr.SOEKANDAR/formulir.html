@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulir Pendaftaran | RSUD Prof. dr. Soekandar</title>
+<link rel="icon" href="assets/img/logo-rsud.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="kepala-app" id="header-app" style="position:relative"></header>
+
+<main class="wrap">
+
+  <div class="bar-kembali">
+    <a class="btn-kembali" href="daftar.html">&#8592; Kembali</a>
+    <span class="lencana lencana-hijau" id="lencana-tipe">Pasien Baru</span>
+  </div>
+
+  <div class="judul-halaman" style="padding-top:10px">
+    <h1>FORMULIR PENDAFTARAN RAWAT JALAN</h1>
+    <p id="sub-judul">Lengkapi data berikut dengan benar.</p>
+    <div class="garis-oranye"></div>
+  </div>
+
+  <div class="langkah">
+    <div class="titik"><i>1</i> Pilih Pasien</div>
+    <div class="pemisah"></div>
+    <div class="titik aktif"><i>2</i> Isi Formulir</div>
+    <div class="pemisah"></div>
+    <div class="titik"><i>3</i> Bukti Pendaftaran</div>
+  </div>
+
+  <form id="form-daftar-pasien" autocomplete="off" novalidate>
+
+    <!-- ============ BAGIAN PASIEN BARU ============ -->
+    <section id="bagian-baru" class="sembunyi">
+
+      <div class="kartu blok">
+        <h2 class="blok-judul"><i>A</i> Verifikasi Identitas</h2>
+
+        <div class="kotak-scan" id="kotak-scan">
+          <div class="ikon-scan">&#128247;</div>
+          <strong>Scan KTP</strong>
+          <span>Arahkan kamera ke KTP atau klik untuk mengunggah foto KTP. Data akan terisi otomatis.</span>
+        </div>
+        <input type="file" id="berkas-ktp" accept="image/*" class="sembunyi">
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center">
+          <button type="button" class="btn btn-garis" id="btn-manual">&#9998; Input Manual / Kriteria Spesial</button>
+          <span class="petunjuk">Untuk pasien anak di bawah 17 tahun, KTP rusak, atau KTP hilang.</span>
+        </div>
+
+        <div class="sukses-teks sembunyi" id="status-scan" style="margin-top:12px">
+          &#10004; Data KTP berhasil dibaca. Periksa kembali sebelum menyimpan.
+        </div>
+      </div>
+
+      <div class="kartu blok">
+        <h2 class="blok-judul"><i>B</i> Data Diri Pasien</h2>
+
+        <div class="baris baris-2">
+          <div class="bidang">
+            <label for="f-nama">Nama Lengkap <span class="wajib">*</span> <span class="tag-otomatis">SCAN KTP</span></label>
+            <input type="text" id="f-nama" class="terisi-otomatis" readonly placeholder="Terisi otomatis dari scan KTP">
+          </div>
+          <div class="bidang">
+            <label for="f-nik">NIK <span class="wajib">*</span> <span class="tag-otomatis">SCAN KTP</span>
+              <span class="hitung-nik" id="f-hitung-nik">0/16</span></label>
+            <input type="text" id="f-nik" class="terisi-otomatis" readonly inputmode="numeric" maxlength="16"
+                   placeholder="16 digit NIK">
+            <div class="peringatan sembunyi" id="f-pesan-nik">&#9888; NIK wajib 16 digit.</div>
+          </div>
+        </div>
+
+        <div class="baris baris-3">
+          <div class="bidang">
+            <label for="f-tempat">Tempat Lahir <span class="tag-otomatis">SCAN KTP</span></label>
+            <input type="text" id="f-tempat" class="terisi-otomatis" readonly>
+          </div>
+          <div class="bidang">
+            <label for="f-lahir">Tanggal Lahir <span class="tag-otomatis">SCAN KTP</span></label>
+            <input type="date" id="f-lahir" class="terisi-otomatis" readonly>
+          </div>
+          <div class="bidang">
+            <label for="f-umur">Umur <span class="tag-otomatis">HITUNG OTOMATIS</span></label>
+            <input type="text" id="f-umur" class="terisi-otomatis" readonly placeholder="0 tahun 0 bulan">
+          </div>
+        </div>
+
+        <div class="baris baris-2">
+          <div class="bidang">
+            <label for="f-jk">Jenis Kelamin <span class="tag-otomatis">SCAN KTP</span></label>
+            <select id="f-jk" class="terisi-otomatis" disabled>
+              <option value="">-- Pilih --</option>
+              <option>Laki-laki</option><option>Perempuan</option>
+            </select>
+          </div>
+          <div class="bidang">
+            <label for="f-warga">Warga Negara <span class="tag-otomatis">OTOMATIS</span></label>
+            <input type="text" id="f-warga" class="terisi-otomatis" value="Indonesia" readonly>
+          </div>
+        </div>
+
+        <div class="bidang">
+          <label for="f-alamat">Alamat Lengkap <span class="tag-otomatis">SCAN KTP</span></label>
+          <input type="text" id="f-alamat" class="terisi-otomatis" readonly placeholder="Nama jalan / dusun">
+        </div>
+
+        <div class="baris baris-3">
+          <div class="bidang">
+            <label for="f-rt">RT / RW <span class="tag-otomatis">SCAN KTP</span></label>
+            <input type="text" id="f-rt" class="terisi-otomatis" readonly placeholder="002 / 003">
+          </div>
+          <div class="bidang">
+            <label for="f-desa">Desa / Kelurahan <span class="tag-otomatis">SCAN KTP</span></label>
+            <input type="text" id="f-desa" class="terisi-otomatis" readonly>
+          </div>
+          <div class="bidang">
+            <label for="f-kecamatan">Kecamatan <span class="tag-otomatis">SCAN KTP</span></label>
+            <input type="text" id="f-kecamatan" class="terisi-otomatis" readonly>
+          </div>
+        </div>
+
+        <div class="baris baris-3">
+          <div class="bidang">
+            <label for="f-kabupaten">Kabupaten / Kota <span class="tag-otomatis">SCAN KTP</span></label>
+            <input type="text" id="f-kabupaten" class="terisi-otomatis" readonly>
+          </div>
+          <div class="bidang">
+            <label for="f-agama">Agama <span class="tag-otomatis">SCAN KTP</span></label>
+            <select id="f-agama" class="terisi-otomatis" disabled>
+              <option value="">-- Pilih --</option>
+              <option>Islam</option><option>Kristen</option><option>Katolik</option>
+              <option>Hindu</option><option>Buddha</option><option>Konghucu</option>
+              <option>Kepercayaan</option>
+            </select>
+          </div>
+          <div class="bidang">
+            <label for="f-pendidikan">Pendidikan <span class="tag-otomatis">SCAN KTP</span></label>
+            <select id="f-pendidikan" class="terisi-otomatis" disabled>
+              <option value="">-- Pilih --</option>
+              <option>Tidak/belum sekolah</option><option>SD</option><option>SMP/MTS</option>
+              <option>SMA/SMK</option><option>D3</option><option>D4</option><option>S1</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="baris baris-3">
+          <div class="bidang">
+            <label for="f-pekerjaan">Pekerjaan <span class="wajib">*</span></label>
+            <select id="f-pekerjaan">
+              <option value="">-- Pilih --</option>
+              <option>Belum/Tidak Bekerja</option><option>Pelajar/Mahasiswa</option>
+              <option>Petani</option><option>Buruh</option><option>Karyawan Swasta</option>
+              <option>Wiraswasta</option><option>PNS</option><option>TNI/POLRI</option>
+              <option>Guru/Dosen</option><option>Tenaga Kesehatan</option>
+              <option>Ibu Rumah Tangga</option><option>Pensiunan</option><option>Lainnya</option>
+            </select>
+          </div>
+          <div class="bidang">
+            <label for="f-telepon">Nomor Telepon <span class="wajib">*</span></label>
+            <input type="tel" id="f-telepon" inputmode="numeric" placeholder="08xxxxxxxxxx" maxlength="15">
+          </div>
+          <div class="bidang">
+            <label for="f-ortu">Nama Orang Tua <span class="wajib">*</span></label>
+            <input type="text" id="f-ortu" placeholder="Nama ayah atau ibu">
+          </div>
+        </div>
+
+        <div class="baris baris-2">
+          <div class="bidang">
+            <label for="f-status">Status <span class="wajib">*</span></label>
+            <select id="f-status">
+              <option value="">-- Pilih --</option>
+              <option>Belum kawin</option><option>Kawin</option>
+              <option>Cerai hidup</option><option>Cerai mati</option>
+            </select>
+          </div>
+          <div class="bidang">
+            <label for="f-asal">Asal Pasien <span class="wajib">*</span></label>
+            <select id="f-asal">
+              <option value="">-- Pilih --</option>
+              <option>Datang sendiri</option><option>Puskesmas</option><option>Rumah Sakit</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BAGIAN PASIEN LAMA ============ -->
+    <section id="bagian-lama" class="sembunyi">
+      <div class="kartu blok">
+        <h2 class="blok-judul"><i>A</i> Data Pasien Terdaftar</h2>
+        <div class="ringkas-pasien">
+          <div><span>NIK</span><strong id="l-nik">-</strong></div>
+          <div><span>No. Rekam Medis</span><strong id="l-rm">-</strong></div>
+          <div><span>Nama Lengkap</span><strong id="l-nama">-</strong></div>
+          <div><span>Tanggal Lahir / Umur</span><strong id="l-umur">-</strong></div>
+        </div>
+        <div class="bidang" style="margin-top:16px">
+          <label>Alamat</label>
+          <input type="text" id="l-alamat" class="terisi-otomatis" readonly>
+        </div>
+        <div class="bidang">
+          <label for="l-asal">Asal Pasien <span class="wajib">*</span></label>
+          <select id="l-asal">
+            <option value="">-- Pilih --</option>
+            <option>Datang sendiri</option><option>Puskesmas</option><option>Rumah Sakit</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BAGIAN LAYANAN ============ -->
+    <div class="kartu blok">
+      <h2 class="blok-judul"><i>C</i> Layanan yang Dituju</h2>
+
+      <div class="banner-info" style="margin-top:0">
+        <span class="banner-ikon">&#9432;</span>
+        <div>Pendaftaran dibuka <strong>H-1 pelayanan mulai pukul 07.00 WIB</strong>.
+          Tanggal pelayanan paling awal yang dapat dipilih adalah <strong id="teks-min-tanggal">-</strong>.</div>
+      </div>
+
+      <div class="baris baris-3">
+        <div class="bidang">
+          <label for="f-tanggal">Tanggal Pelayanan <span class="wajib">*</span></label>
+          <input type="date" id="f-tanggal">
+          <div class="petunjuk" id="teks-hari">-</div>
+        </div>
+        <div class="bidang">
+          <label for="f-poli">Layanan Poliklinik <span class="wajib">*</span></label>
+          <select id="f-poli"><option value="">-- Pilih Poliklinik --</option></select>
+        </div>
+        <div class="bidang">
+          <label for="f-dokter">Dokter <span class="wajib">*</span></label>
+          <select id="f-dokter" disabled><option value="">-- Pilih Dokter --</option></select>
+          <div class="peringatan sembunyi" id="pesan-dokter">&#9888; Tidak ada dokter praktik pada tanggal tersebut.</div>
+        </div>
+      </div>
+
+      <div class="petunjuk" id="info-jadwal"></div>
+    </div>
+
+    <!-- ============ KONFIRMASI ============ -->
+    <div class="kartu blok">
+      <h2 class="blok-judul"><i>D</i> Konfirmasi</h2>
+      <label class="centang centang-rapat">
+        <input type="checkbox" id="f-setuju">
+        <span>Saya menyetujui data yang diisi sudah benar.</span>
+      </label>
+      <label class="centang centang-rapat">
+        <input type="checkbox" id="f-setuju2">
+        <span>Saya bersedia mengikuti aturan pelayanan rawat jalan RSUD Prof. dr. Soekandar.</span>
+      </label>
+
+      <div class="kotak-aksi">
+        <a class="btn btn-abu" href="daftar.html">Batal</a>
+        <button type="submit" class="btn btn-oranye" id="btn-simpan" disabled>Simpan</button>
+      </div>
+    </div>
+
+  </form>
+</main>
+
+<footer class="kaki-app">RSUD Prof. dr. Soekandar &middot; Sistem Pendaftaran Online Pasien Umum</footer>
+
+<script src="assets/js/data-poli.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  var sesi = wajibMasuk();
+  if (!sesi) return;
+  pasangHeader('FORMULIR PENDAFTARAN');
+
+  var param = new URLSearchParams(location.search);
+  var tipe = param.get('tipe') === 'lama' ? 'lama' : 'baru';
+  var pasien = cariPasien(param.get('pasien')) || ambilPasien()[0];
+  if (!pasien) { location.href = 'daftar.html'; return; }
+
+  el('lencana-tipe').textContent = tipe === 'lama' ? 'Pasien Lama' : 'Pasien Baru';
+  el('lencana-tipe').className = 'lencana ' + (tipe === 'lama' ? 'lencana-oranye' : 'lencana-hijau');
+  el('sub-judul').textContent = tipe === 'lama'
+    ? 'Data identitas diambil dari rekam medis. Lengkapi pilihan layanan.'
+    : 'Lakukan scan KTP atau input manual, lalu lengkapi pilihan layanan.';
+  el('bagian-' + tipe).classList.remove('sembunyi');
+
+  /* ---------------- Pasien lama ---------------- */
+  if (tipe === 'lama') {
+    el('l-nik').textContent = pasien.nik;
+    el('l-rm').textContent = pasien.noRM || '-';
+    el('l-nama').textContent = pasien.nama;
+    el('l-umur').textContent = tanggalPendek(pasien.tglLahir) + ' (' + hitungUmur(pasien.tglLahir) + ')';
+    el('l-alamat').value = pasien.alamat + ' RT ' + pasien.rt + '/RW ' + pasien.rw + ', ' +
+      pasien.desa + ', ' + pasien.kecamatan + ', ' + pasien.kabupaten;
+    el('l-asal').addEventListener('change', periksaForm);
+  }
+
+  /* ---------------- Pasien baru: scan KTP dan input manual ---------------- */
+  var ladangOtomatis = ['f-nama', 'f-nik', 'f-tempat', 'f-lahir', 'f-jk', 'f-alamat',
+                        'f-rt', 'f-desa', 'f-kecamatan', 'f-kabupaten', 'f-agama', 'f-pendidikan'];
+
+  function isiDariKTP() {
+    var d = bridgingNIK(pasien.nik) || {};
+    el('f-nama').value = pasien.nama || d.nama;
+    el('f-nik').value = pasien.nik;
+    el('f-hitung-nik').textContent = pasien.nik.length + '/16';
+    el('f-tempat').value = pasien.tempatLahir || d.tempatLahir;
+    el('f-lahir').value = pasien.tglLahir || d.tglLahir;
+    el('f-jk').value = pasien.jk || d.jk;
+    el('f-alamat').value = pasien.alamat || d.alamat;
+    el('f-rt').value = (pasien.rt || d.rt) + ' / ' + (pasien.rw || d.rw);
+    el('f-desa').value = pasien.desa || d.desa;
+    el('f-kecamatan').value = pasien.kecamatan || d.kecamatan;
+    el('f-kabupaten').value = pasien.kabupaten || d.kabupaten;
+    el('f-agama').value = pasien.agama || d.agama;
+    el('f-pendidikan').value = pasien.pendidikan || d.pendidikan;
+    el('f-umur').value = hitungUmur(el('f-lahir').value);
+    if (pasien.namaOrangTua) el('f-ortu').value = pasien.namaOrangTua;
+    if (pasien.status) el('f-status').value = pasien.status;
+    el('status-scan').classList.remove('sembunyi');
+    periksaForm();
+  }
+
+  function bukaManual() {
+    ladangOtomatis.forEach(function (id) {
+      var n = el(id);
+      n.readOnly = false;
+      n.disabled = false;
+      n.classList.remove('terisi-otomatis');
+    });
+    el('kotak-scan').innerHTML =
+      '<div class="ikon-scan">&#9998;</div><strong>Mode Input Manual Aktif</strong>' +
+      '<span>Isi seluruh kolom data diri secara manual. Dipakai untuk pasien anak di bawah 17 tahun, KTP rusak, atau KTP hilang.</span>';
+    el('kotak-scan').style.borderColor = '#f97316';
+    el('kotak-scan').style.background = '#fff7ed';
+    el('status-scan').classList.add('sembunyi');
+    el('f-umur').value = hitungUmur(el('f-lahir').value);
+    beriTahu('Mode input manual aktif. Semua kolom dapat diisi sendiri.', 'info');
+    periksaForm();
+  }
+
+  if (tipe === 'baru') {
+    el('kotak-scan').addEventListener('click', function () { el('berkas-ktp').click(); });
+    el('berkas-ktp').addEventListener('change', function () {
+      isiDariKTP();
+      var kotak = el('kotak-scan');
+      kotak.innerHTML =
+        '<div class="ikon-scan">&#128196;</div><strong>KTP Berhasil Dipindai</strong>' +
+        '<span>Data diri terbaca dari KTP atas nama <b>' + el('f-nama').value + '</b>. Klik kotak ini untuk memindai ulang.</span>';
+      beriTahu('Scan KTP berhasil. Data diri terisi otomatis.', 'sukses');
+    });
+    el('btn-manual').addEventListener('click', bukaManual);
+
+    el('f-lahir').addEventListener('change', function () {
+      el('f-umur').value = hitungUmur(this.value);
+      periksaForm();
+    });
+    el('f-nik').addEventListener('input', function () {
+      var bersih = this.value.replace(/\D/g, '').slice(0, 16);
+      if (this.value !== bersih) this.value = bersih;
+      el('f-hitung-nik').textContent = bersih.length + '/16';
+      el('f-pesan-nik').classList.toggle('sembunyi', bersih.length === 16);
+      periksaForm();
+    });
+    ['f-nama', 'f-tempat', 'f-jk', 'f-alamat', 'f-rt', 'f-desa', 'f-kecamatan', 'f-kabupaten',
+     'f-agama', 'f-pendidikan', 'f-pekerjaan', 'f-telepon', 'f-ortu', 'f-status', 'f-asal']
+      .forEach(function (id) {
+        el(id).addEventListener('input', periksaForm);
+        el(id).addEventListener('change', periksaForm);
+      });
+  }
+
+  /* ---------------- Bagian layanan ---------------- */
+  var minTanggal = tanggalPelayananMinimal();
+  el('f-tanggal').min = keIso(minTanggal);
+  el('f-tanggal').value = keIso(minTanggal);
+  el('teks-min-tanggal').textContent = tanggalPanjang(keIso(minTanggal));
+
+  DATA_POLI.forEach(function (k) {
+    var opt = document.createElement('option');
+    opt.value = k.id;
+    opt.textContent = k.nama + (k.jenis === 'sore' ? ' (Sore)' : '');
+    el('f-poli').appendChild(opt);
+  });
+
+  function perbaruiDokter() {
+    var kl = cariKlinik(el('f-poli').value);
+    var tgl = keTanggal(el('f-tanggal').value);
+    var sel = el('f-dokter');
+    sel.innerHTML = '<option value="">-- Pilih Dokter --</option>';
+    el('pesan-dokter').classList.add('sembunyi');
+    el('info-jadwal').textContent = '';
+
+    if (el('f-tanggal').value) {
+      el('teks-hari').textContent = tanggalPanjang(el('f-tanggal').value);
+      if (tgl && tgl.getDay() === 0) {
+        el('teks-hari').innerHTML = '<span style="color:#dc2626;font-weight:600">Hari Minggu, poliklinik libur.</span>';
+      }
+    }
+    if (!kl || !tgl) { sel.disabled = true; periksaForm(); return; }
+
+    var tersedia = kl.dokter.filter(function (d) { return dokterPraktik(d, tgl); });
+    if (!tersedia.length) {
+      sel.disabled = true;
+      el('pesan-dokter').classList.remove('sembunyi');
+      el('info-jadwal').textContent = 'Jadwal ' + kl.nama + ': ' +
+        kl.dokter.map(function (d) { return d.nama + ' (' + ringkasHari(d.hari) + ')'; }).join(' | ');
+      periksaForm();
+      return;
+    }
+    sel.disabled = false;
+    tersedia.forEach(function (d) {
+      var o = document.createElement('option');
+      o.value = d.nama;
+      o.textContent = d.nama + ' - ' + jamDokter(d, tgl.getDay());
+      sel.appendChild(o);
+    });
+    el('info-jadwal').textContent = tersedia.length + ' dokter praktik pada ' +
+      NAMA_HARI[tgl.getDay()] + ' di ' + kl.nama + '.';
+    periksaForm();
+  }
+
+  el('f-poli').addEventListener('change', perbaruiDokter);
+  el('f-tanggal').addEventListener('change', perbaruiDokter);
+  el('f-dokter').addEventListener('change', periksaForm);
+  el('f-setuju').addEventListener('change', periksaForm);
+  el('f-setuju2').addEventListener('change', periksaForm);
+
+  /* ---------------- Validasi tombol simpan ---------------- */
+  function periksaForm() {
+    var ok = true;
+    if (!el('f-tanggal').value || !el('f-poli').value || !el('f-dokter').value) ok = false;
+    if (!el('f-setuju').checked || !el('f-setuju2').checked) ok = false;
+
+    if (tipe === 'baru') {
+      var wajib = ['f-nama', 'f-nik', 'f-tempat', 'f-lahir', 'f-jk', 'f-alamat', 'f-rt', 'f-desa',
+                   'f-kecamatan', 'f-kabupaten', 'f-agama', 'f-pendidikan', 'f-pekerjaan',
+                   'f-telepon', 'f-ortu', 'f-status', 'f-asal'];
+      wajib.forEach(function (id) { if (!String(el(id).value).trim()) ok = false; });
+      if (el('f-nik').value.length !== 16) ok = false;
+    } else {
+      if (!el('l-asal').value) ok = false;
+    }
+    el('btn-simpan').disabled = !ok;
+  }
+
+  /* ---------------- Simpan ---------------- */
+  el('form-daftar-pasien').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (el('btn-simpan').disabled) return;
+
+    var kl = cariKlinik(el('f-poli').value);
+    var tanggal = el('f-tanggal').value;
+    var daftar = ambilPasien();
+    var indeks = -1;
+    for (var i = 0; i < daftar.length; i++) if (daftar[i].id === pasien.id) indeks = i;
+
+    if (tipe === 'baru') {
+      var rt = el('f-rt').value.split('/');
+      var perbarui = {
+        nama: el('f-nama').value.toUpperCase(), nik: el('f-nik').value,
+        tempatLahir: el('f-tempat').value.toUpperCase(), tglLahir: el('f-lahir').value,
+        jk: el('f-jk').value, alamat: el('f-alamat').value.toUpperCase(),
+        rt: (rt[0] || '').trim(), rw: (rt[1] || '').trim(),
+        desa: el('f-desa').value.toUpperCase(), kecamatan: el('f-kecamatan').value.toUpperCase(),
+        kabupaten: el('f-kabupaten').value.toUpperCase(), warga: 'Indonesia',
+        agama: el('f-agama').value, pendidikan: el('f-pendidikan').value,
+        pekerjaan: el('f-pekerjaan').value, telepon: el('f-telepon').value,
+        namaOrangTua: el('f-ortu').value.toUpperCase(), status: el('f-status').value,
+        noRM: buatNoRM()
+      };
+      if (indeks > -1) { for (var k in perbarui) daftar[indeks][k] = perbarui[k]; }
+      taruhPasien(daftar);
+      pasien = daftar[indeks];
+    }
+
+    var bukti = {
+      noReg: buatNoRegistrasi(tanggal),
+      noAntrean: buatNoAntrean(kl.id),
+      pasienId: pasien.id,
+      pasienNama: pasien.nama,
+      noRM: pasien.noRM,
+      nik: pasien.nik,
+      tanggal: tanggal,
+      poliId: kl.id,
+      poliNama: kl.nama,
+      jenisPoli: kl.jenis,
+      dokter: el('f-dokter').value,
+      jam: (el('f-dokter').options[el('f-dokter').selectedIndex].textContent.split(' - ').pop()),
+      asal: tipe === 'baru' ? el('f-asal').value : el('l-asal').value,
+      tipe: tipe,
+      email: sesi.email,
+      status: 'Menunggu'
+    };
+
+    var riwayat = ambilRiwayat();
+    riwayat.push(bukti);
+    taruhRiwayat(riwayat);
+    Simpan.taruh(KUNCI.bukti, bukti);
+
+    location.href = 'sukses.html';
+  });
+
+  if (tipe === 'baru' && pasien.nik) {
+    // pratinjau: kolom tetap terkunci sampai scan atau input manual
+    el('f-hitung-nik').textContent = '0/16';
+  }
+  perbaruiDokter();
+  periksaForm();
+})();
+</script>
+</body>
+</html>

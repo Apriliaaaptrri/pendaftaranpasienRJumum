@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bukti Pendaftaran | RSUD Prof. dr. Soekandar</title>
+<link rel="icon" href="assets/img/logo-rsud.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="kepala-app" id="header-app" style="position:relative"></header>
+
+<main class="wrap">
+
+  <div class="bar-kembali">
+    <a class="btn-kembali" href="dashboard.html">&#8592; Kembali ke Dashboard</a>
+    <span class="lencana lencana-hijau">Langkah 3 dari 3</span>
+  </div>
+
+  <div class="langkah" style="justify-content:center">
+    <div class="titik aktif"><i>&#10003;</i> Pilih Pasien</div>
+    <div class="pemisah"></div>
+    <div class="titik aktif"><i>&#10003;</i> Isi Formulir</div>
+    <div class="pemisah"></div>
+    <div class="titik aktif"><i>3</i> Bukti Pendaftaran</div>
+  </div>
+
+  <section class="kartu-bukti" id="kartu-bukti">
+
+    <div class="pita-sukses">
+      <div class="tanda-centang">&#10003;</div>
+      <h2>Pendaftaran Berhasil</h2>
+      <p>Simpan bukti ini dan tunjukkan saat tiba di rumah sakit.</p>
+    </div>
+
+    <div class="nomor-baris">
+      <div class="nomor-sel">
+        <span>Nomor Registrasi</span>
+        <strong id="b-noreg">-</strong>
+      </div>
+      <div class="nomor-sel antrean">
+        <span>Nomor Antrean</span>
+        <strong id="b-antrean">-</strong>
+      </div>
+    </div>
+
+    <div class="area-qr">
+      <canvas id="kanvas-qr" aria-label="QR Code bukti pendaftaran"></canvas>
+      <p class="petunjuk" style="margin:10px 0 0">Tunjukkan QR Code ini di anjungan mandiri untuk cetak nomor antrean.</p>
+    </div>
+
+    <div class="detail-bukti">
+      <div class="detail-baris"><span>Nama Pasien</span><strong id="b-nama">-</strong></div>
+      <div class="detail-baris"><span>No. Rekam Medis</span><strong id="b-rm">-</strong></div>
+      <div class="detail-baris"><span>NIK</span><strong id="b-nik">-</strong></div>
+      <div class="detail-baris"><span>Tanggal Pelayanan</span><strong id="b-tanggal">-</strong></div>
+      <div class="detail-baris"><span>Poliklinik</span><strong id="b-poli">-</strong></div>
+      <div class="detail-baris"><span>Dokter</span><strong id="b-dokter">-</strong></div>
+      <div class="detail-baris"><span>Jam Praktik</span><strong id="b-jam">-</strong></div>
+      <div class="detail-baris"><span>Asal Pasien</span><strong id="b-asal">-</strong></div>
+    </div>
+
+    <div class="kaki-bukti">
+      <div class="info-email">
+        <span>&#9993;</span>
+        <div>Nomor registrasi dan QR Code sudah dikirim otomatis ke email
+          <strong id="b-email">-</strong>. Periksa kotak masuk atau folder spam.</div>
+      </div>
+      <button type="button" class="btn btn-oranye btn-blok" id="btn-unduh">&#11015; Unduh QR Code</button>
+      <button type="button" class="btn btn-garis btn-blok" id="btn-cetak">&#128424; Cetak Bukti</button>
+      <a class="btn btn-hijau btn-blok" href="dashboard.html">Selesai</a>
+    </div>
+
+  </section>
+
+  <div class="banner-info" style="max-width:560px;margin:20px auto 30px">
+    <span class="banner-ikon">&#9432;</span>
+    <div>Unduh QR Code sebagai antisipasi kendala sinyal di lokasi.
+      Datang paling lambat 30 menit sebelum jam praktik dimulai.</div>
+  </div>
+
+</main>
+
+<footer class="kaki-app">RSUD Prof. dr. Soekandar &middot; Sistem Pendaftaran Online Pasien Umum</footer>
+
+<script src="assets/js/data-poli.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/vendor/qr.js"></script>
+<script>
+(function () {
+  var sesi = wajibMasuk();
+  if (!sesi) return;
+  pasangHeader('BUKTI PENDAFTARAN');
+
+  var b = Simpan.ambil(KUNCI.bukti, null);
+  if (!b) { location.href = 'dashboard.html'; return; }
+
+  el('b-noreg').textContent = b.noReg;
+  el('b-antrean').textContent = b.noAntrean;
+  el('b-nama').textContent = b.pasienNama;
+  el('b-rm').textContent = b.noRM || '-';
+  el('b-nik').textContent = b.nik;
+  el('b-tanggal').textContent = tanggalPanjang(b.tanggal);
+  el('b-poli').textContent = b.poliNama + (b.jenisPoli === 'sore' ? ' (Sore)' : '');
+  el('b-dokter').textContent = b.dokter;
+  el('b-jam').textContent = b.jam;
+  el('b-asal').textContent = b.asal;
+  el('b-email').textContent = b.email;
+
+  var isiQR =
+    'RSUD PROF DR SOEKANDAR\n' +
+    'REG:' + b.noReg + '\n' +
+    'ANTREAN:' + b.noAntrean + '\n' +
+    'RM:' + (b.noRM || '-') + '\n' +
+    'NIK:' + b.nik + '\n' +
+    'NAMA:' + b.pasienNama + '\n' +
+    'TGL:' + b.tanggal + '\n' +
+    'POLI:' + b.poliNama + '\n' +
+    'DOKTER:' + b.dokter;
+
+  QRLite.toCanvas(el('kanvas-qr'), isiQR, { scale: 6, margin: 3, dark: '#064e3b', light: '#ffffff' });
+
+  el('btn-unduh').addEventListener('click', function () {
+    var tautan = document.createElement('a');
+    tautan.download = 'QR-' + b.noReg + '.png';
+    tautan.href = el('kanvas-qr').toDataURL('image/png');
+    document.body.appendChild(tautan);
+    tautan.click();
+    document.body.removeChild(tautan);
+    beriTahu('QR Code tersimpan di perangkat Anda.', 'sukses');
+  });
+
+  el('btn-cetak').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk - Sistem Pendaftaran Online Pasien Umum | RSUD Prof. dr. Soekandar</title>
+<link rel="icon" href="assets/img/logo-rsud.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="layar-auth">
+  <div class="kotak-auth">
+
+    <div class="kepala-auth">
+      <img src="assets/img/logo-rsud.svg" alt="Logo RSUD Prof. dr. Soekandar">
+      <h1>Sistem Pendaftaran Online Pasien Umum</h1>
+      <p>RSUD Prof. dr. Soekandar &middot; Kabupaten Mojokerto</p>
+    </div>
+
+    <div class="isi-auth">
+
+      <div class="tab-auth" role="tablist">
+        <button type="button" id="tab-masuk" class="aktif" role="tab">MASUK</button>
+        <button type="button" id="tab-daftar" role="tab">DAFTAR AKUN</button>
+      </div>
+
+      <!-- =============== FORM MASUK =============== -->
+      <form id="form-masuk" autocomplete="off" novalidate>
+
+        <div class="sesi-tersimpan sembunyi" id="kotak-sesi" title="Klik untuk mengisi otomatis">
+          <div class="sesi-avatar" id="sesi-inisial">AF</div>
+          <div class="sesi-teks">
+            <strong id="sesi-nama">-</strong>
+            <span id="sesi-nik">-</span>
+            <span id="sesi-sandi">-</span>
+          </div>
+          <span class="lencana lencana-hijau">Sesi tersimpan</span>
+        </div>
+
+        <div class="bidang">
+          <label for="nik">NIK <span class="wajib">*</span> <span class="hitung-nik" id="hitung-nik">0/16</span></label>
+          <input type="text" id="nik" inputmode="numeric" placeholder="Masukkan 16 digit NIK"
+                 maxlength="16" autocomplete="off">
+          <div class="peringatan" id="pesan-nik">&#9888; Wajib diisi minimal 16 digit NIK.</div>
+          <div class="sukses-teks sembunyi" id="nik-terverifikasi">&#10004; NIK valid. Data pemilik: <span id="nama-bridging">-</span></div>
+        </div>
+
+        <div class="bidang">
+          <label for="sandi">Password <span class="wajib">*</span></label>
+          <input type="password" id="sandi" placeholder="Masukkan password akun" autocomplete="off">
+          <div class="petunjuk">Password dibuat bebas oleh pasien saat mendaftar akun.</div>
+        </div>
+
+        <div class="bidang">
+          <label for="surel">Email <span class="wajib">*</span></label>
+          <input type="email" id="surel" placeholder="nama@email.com" autocomplete="off">
+          <div class="petunjuk">Dipakai untuk rekam sesi otomatis dan pengiriman bukti pendaftaran.</div>
+        </div>
+
+        <div class="bidang">
+          <label for="captcha">Kode Captcha <span class="wajib">*</span></label>
+          <div class="captcha-baris">
+            <canvas class="captcha-gambar" id="gambar-captcha" width="158" height="46"
+                    aria-label="Gambar kode verifikasi"></canvas>
+            <input type="text" id="captcha" placeholder="Ketik kode di samping" maxlength="5" autocomplete="off">
+            <button type="button" class="btn-segar" id="segar-captcha" title="Ganti kode">&#8635;</button>
+          </div>
+          <div class="peringatan sembunyi" id="pesan-captcha">&#9888; Kode captcha tidak sesuai.</div>
+        </div>
+
+        <label class="centang centang-rapat">
+          <input type="checkbox" id="ingat-saya" checked>
+          <span>Ingat saya di perangkat ini (rekam sesi otomatis)</span>
+        </label>
+
+        <div style="margin-top:16px">
+          <button type="submit" class="btn btn-oranye btn-blok" id="tombol-masuk" disabled>MASUK</button>
+        </div>
+
+        <div class="catatan-kunci">
+          <strong>Catatan penguncian sistem NIK:</strong> tombol MASUK terkunci sampai NIK terisi tepat 16 digit angka.
+          Satu NIK hanya berlaku untuk satu akun dan tidak dapat diubah setelah akun dibuat.
+        </div>
+      </form>
+
+      <!-- =============== FORM DAFTAR AKUN =============== -->
+      <form id="form-daftar" class="sembunyi" autocomplete="off" novalidate>
+
+        <div class="bidang">
+          <label for="d-nik">NIK <span class="wajib">*</span> <span class="hitung-nik" id="d-hitung-nik">0/16</span></label>
+          <input type="text" id="d-nik" inputmode="numeric" placeholder="Masukkan 16 digit NIK"
+                 maxlength="16" autocomplete="off">
+          <div class="peringatan" id="d-pesan-nik">&#9888; Wajib diisi minimal 16 digit NIK.</div>
+          <div class="sukses-teks sembunyi" id="d-nik-terverifikasi">&#10004; NIK valid. Nama terbaca: <span id="d-nama-bridging">-</span></div>
+        </div>
+
+        <div class="bidang">
+          <label for="d-surel">Email <span class="wajib">*</span></label>
+          <input type="email" id="d-surel" placeholder="nama@email.com" autocomplete="off">
+          <div class="petunjuk">Bukti pendaftaran dan QR Code dikirim ke email ini.</div>
+        </div>
+
+        <div class="baris baris-2">
+          <div class="bidang">
+            <label for="d-sandi">Password <span class="wajib">*</span></label>
+            <input type="password" id="d-sandi" placeholder="Minimal 6 karakter" autocomplete="off">
+          </div>
+          <div class="bidang">
+            <label for="d-sandi2">Ulangi Password <span class="wajib">*</span></label>
+            <input type="password" id="d-sandi2" placeholder="Ketik ulang password" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="bidang">
+          <label for="d-captcha">Kode Captcha <span class="wajib">*</span></label>
+          <div class="captcha-baris">
+            <canvas class="captcha-gambar" id="d-gambar-captcha" width="158" height="46"
+                    aria-label="Gambar kode verifikasi"></canvas>
+            <input type="text" id="d-captcha" placeholder="Ketik kode di samping" maxlength="5" autocomplete="off">
+            <button type="button" class="btn-segar" id="d-segar-captcha" title="Ganti kode">&#8635;</button>
+          </div>
+          <div class="peringatan sembunyi" id="d-pesan-captcha">&#9888; Kode captcha tidak sesuai.</div>
+        </div>
+
+        <label class="centang centang-rapat">
+          <input type="checkbox" id="d-setuju">
+          <span>Saya menyatakan data NIK yang saya masukkan adalah benar milik saya.</span>
+        </label>
+
+        <div style="margin-top:16px">
+          <button type="submit" class="btn btn-oranye btn-blok" id="tombol-daftar" disabled>DAFTAR AKUN</button>
+        </div>
+
+        <div class="catatan-kunci">
+          <strong>Catatan penguncian sistem NIK:</strong> NIK dikunci otomatis pada 16 digit.
+          Sistem menolak NIK yang sudah dipakai akun lain.
+        </div>
+      </form>
+
+      <p class="petunjuk tengah" style="margin-top:18px">
+        Akun demo: NIK <strong>3516010101900001</strong> &middot; password <strong>pasien123</strong>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data-poli.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+(function () {
+  siapkanDataAwal();
+
+  var kodeCaptcha = '', kodeCaptchaDaftar = '';
+
+  function segarkanCaptcha() { kodeCaptcha = gambarCaptcha(el('gambar-captcha')); }
+  function segarkanCaptchaDaftar() { kodeCaptchaDaftar = gambarCaptcha(el('d-gambar-captcha')); }
+  segarkanCaptcha();
+  segarkanCaptchaDaftar();
+  el('segar-captcha').addEventListener('click', segarkanCaptcha);
+  el('d-segar-captcha').addEventListener('click', segarkanCaptchaDaftar);
+
+  /* ---------- Pindah tab ---------- */
+  function gantiTab(keDaftar) {
+    el('tab-masuk').classList.toggle('aktif', !keDaftar);
+    el('tab-daftar').classList.toggle('aktif', keDaftar);
+    el('form-masuk').classList.toggle('sembunyi', keDaftar);
+    el('form-daftar').classList.toggle('sembunyi', !keDaftar);
+  }
+  el('tab-masuk').addEventListener('click', function () { gantiTab(false); });
+  el('tab-daftar').addEventListener('click', function () { gantiTab(true); });
+
+  /* ---------- Penguncian NIK 16 digit ---------- */
+  function pasangKunciNIK(idInput, idHitung, idPesan, idSukses, idNama, saatBerubah) {
+    var input = el(idInput), hitung = el(idHitung), pesan = el(idPesan);
+    var sukses = el(idSukses), namaEl = el(idNama);
+
+    input.addEventListener('input', function () {
+      var bersih = input.value.replace(/\D/g, '').slice(0, 16);   // kunci otomatis 16 digit
+      if (input.value !== bersih) input.value = bersih;
+      var jml = bersih.length;
+      hitung.textContent = jml + '/16';
+
+      if (jml === 16) {
+        input.classList.remove('salah'); input.classList.add('benar');
+        pesan.classList.add('sembunyi');
+        var data = bridgingNIK(bersih);
+        namaEl.textContent = data ? data.nama : '-';
+        sukses.classList.remove('sembunyi');
+      } else {
+        input.classList.remove('benar');
+        input.classList.toggle('salah', jml > 0);
+        pesan.classList.remove('sembunyi');
+        pesan.innerHTML = jml === 0
+          ? '&#9888; Wajib diisi minimal 16 digit NIK.'
+          : '&#9888; NIK minimal 16 digit. Kurang ' + (16 - jml) + ' digit lagi.';
+        sukses.classList.add('sembunyi');
+      }
+      saatBerubah();
+    });
+  }
+
+  /* ---------- Aktif atau kunci tombol ---------- */
+  function periksaMasuk() {
+    var ok = el('nik').value.length === 16;
+    el('tombol-masuk').disabled = !ok;
+  }
+  function periksaDaftar() {
+    var ok = el('d-nik').value.length === 16 && el('d-setuju').checked;
+    el('tombol-daftar').disabled = !ok;
+  }
+
+  pasangKunciNIK('nik', 'hitung-nik', 'pesan-nik', 'nik-terverifikasi', 'nama-bridging', periksaMasuk);
+  pasangKunciNIK('d-nik', 'd-hitung-nik', 'd-pesan-nik', 'd-nik-terverifikasi', 'd-nama-bridging', periksaDaftar);
+  el('d-setuju').addEventListener('change', periksaDaftar);
+
+  /* ---------- Sesi tersimpan (remember me) ---------- */
+  var ingat = Simpan.ambil(KUNCI.ingat, null);
+  if (ingat) {
+    el('kotak-sesi').classList.remove('sembunyi');
+    el('sesi-inisial').textContent = inisial(ingat.nama);
+    el('sesi-nama').textContent = ingat.nama;
+    el('sesi-nik').textContent = 'NIK ' + samarNIK(ingat.nik);
+    el('sesi-sandi').textContent = 'Password ' + samarPassword(ingat.password);
+    el('kotak-sesi').addEventListener('click', function () {
+      el('nik').value = ingat.nik;
+      el('nik').dispatchEvent(new Event('input'));
+      el('sandi').value = ingat.password;
+      el('surel').value = ingat.email;
+      el('captcha').focus();
+      beriTahu('Data sesi tersimpan berhasil dimuat. Isi captcha untuk masuk.', 'info');
+    });
+  }
+
+  /* ---------- Proses masuk ---------- */
+  el('form-masuk').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nik = el('nik').value, sandi = el('sandi').value;
+    var surel = el('surel').value.trim(), captcha = el('captcha').value.trim().toUpperCase();
+
+    if (nik.length !== 16) { beriTahu('NIK wajib 16 digit.', 'salah'); return; }
+    if (!sandi) { beriTahu('Password wajib diisi.', 'salah'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(surel)) { beriTahu('Format email belum benar.', 'salah'); return; }
+    if (captcha !== kodeCaptcha) {
+      el('pesan-captcha').classList.remove('sembunyi');
+      el('captcha').classList.add('salah');
+      segarkanCaptcha();
+      el('captcha').value = '';
+      return;
+    }
+    el('pesan-captcha').classList.add('sembunyi');
+
+    var akun = ambilAkun();
+    if (!akun || akun.nik !== nik) { beriTahu('NIK belum terdaftar. Silakan pilih DAFTAR AKUN.', 'salah'); return; }
+    if (akun.password !== sandi) { beriTahu('Password salah.', 'salah'); segarkanCaptcha(); return; }
+
+    Simpan.taruh(KUNCI.sesi, { nik: akun.nik, nama: akun.nama, email: surel });
+    if (el('ingat-saya').checked) {
+      Simpan.taruh(KUNCI.ingat, { nik: akun.nik, nama: akun.nama, email: surel, password: sandi });
+    } else {
+      Simpan.hapus(KUNCI.ingat);
+    }
+    window.location.href = 'dashboard.html';
+  });
+
+  /* ---------- Proses daftar akun ---------- */
+  el('form-daftar').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nik = el('d-nik').value, surel = el('d-surel').value.trim();
+    var s1 = el('d-sandi').value, s2 = el('d-sandi2').value;
+    var captcha = el('d-captcha').value.trim().toUpperCase();
+
+    if (nik.length !== 16) { beriTahu('NIK wajib 16 digit.', 'salah'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(surel)) { beriTahu('Format email belum benar.', 'salah'); return; }
+    if (s1.length < 6) { beriTahu('Password minimal 6 karakter.', 'salah'); return; }
+    if (s1 !== s2) { beriTahu('Ulangi password belum sama.', 'salah'); return; }
+    if (captcha !== kodeCaptchaDaftar) {
+      el('d-pesan-captcha').classList.remove('sembunyi');
+      segarkanCaptchaDaftar();
+      el('d-captcha').value = '';
+      return;
+    }
+    var akunLama = ambilAkun();
+    if (akunLama && akunLama.nik === nik) {
+      beriTahu('NIK ini sudah punya akun. Silakan masuk.', 'salah');
+      gantiTab(false);
+      return;
+    }
+
+    var data = bridgingNIK(nik);
+    var akun = { nik: nik, nama: data.nama, email: surel, password: s1, telepon: '' };
+    Simpan.taruh(KUNCI.akun, akun);
+
+    var daftarPasien = ambilPasien();
+    daftarPasien.unshift({
+      id: 'p' + Date.now(), hubungan: 'Pemilik Akun', noRM: null, nik: nik,
+      nama: data.nama, tempatLahir: data.tempatLahir, tglLahir: data.tglLahir, jk: data.jk,
+      alamat: data.alamat, rt: data.rt, rw: data.rw, desa: data.desa, kecamatan: data.kecamatan,
+      kabupaten: data.kabupaten, provinsi: data.provinsi, warga: 'Indonesia', agama: data.agama,
+      pendidikan: data.pendidikan, pekerjaan: '', telepon: '', namaOrangTua: data.namaOrangTua,
+      status: data.status
+    });
+    taruhPasien(daftarPasien);
+
+    beriTahu('Akun berhasil dibuat. Silakan masuk.', 'sukses');
+    gantiTab(false);
+    el('nik').value = nik;
+    el('nik').dispatchEvent(new Event('input'));
+    el('surel').value = surel;
+  });
+})();
+</script>
+</body>
+</html>
